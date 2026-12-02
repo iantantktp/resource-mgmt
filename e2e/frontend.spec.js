@@ -1,3 +1,4 @@
+import './playwright-coverage.js';
 import { test, expect } from '@playwright/test';
 import fs from 'fs/promises';
 import path from 'path';
@@ -90,7 +91,7 @@ test.describe('Resource Mgmt CRUD Frontend Tests', () => {
     // Submit the updated resource
     await page.locator('button:has-text("Update Resource")').click();
     // Wait for the edit modal to close
-    await page.locator('#resourceModal').waitFor({
+    await page.locator('#editresourceModal').waitFor({
       state: 'hidden',
       timeout: 10000,
     });
